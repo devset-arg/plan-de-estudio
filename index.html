@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevSet · Plan de estudio</title>
+  <meta name="description" content="Cronograma de estudio de DevSet: de cero a full stack.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌘</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#inicio" class="brand"><span class="brand-mark">&lt;/&gt;</span> DevSet <span class="brand-sub">plan de estudio</span></a>
+      <nav class="tabs" aria-label="Secciones">
+        <a href="#inicio">Inicio</a>
+        <a href="#cronograma">Cronograma</a>
+        <a href="#ruta">Ruta</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#bitacora">Bitácora</a>
+        <a href="#metodo">Cómo estudiar</a>
+        <a href="#ajustes">Ajustes</a>
+      </nav>
+      <a href="#ajustes" class="sync-pill" id="sync-pill" data-state="off" title="Estado de la sincronización">Local</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- INICIO -->
+    <section id="view-inicio" class="view">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">40 semanas · 120 meets · 3 h cada uno</p>
+          <h1>De cero a full stack, en equipo.</h1>
+          <p class="lead">HTML → CSS → JavaScript → TypeScript → React → Node → SQL → Next.js. Marcá cada clase cuando la terminen y anoten cada meet en la bitácora.</p>
+        </div>
+        <div class="next-card" id="next-card"></div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <h2 class="section-title">Progreso por integrante</h2>
+      <div class="members" id="members-progress"></div>
+
+      <h2 class="section-title">Fases</h2>
+      <div class="phase-strip" id="phase-strip"></div>
+    </section>
+
+    <!-- CRONOGRAMA -->
+    <section id="view-cronograma" class="view" hidden>
+      <div class="view-head">
+        <div>
+          <h1>Cronograma</h1>
+          <p class="muted">Cada semana tiene 3 clases (una por meet). Tocá las iniciales para marcar quién terminó cada clase.</p>
+        </div>
+        <div class="toolbar">
+          <button class="btn ghost" id="expand-all">Expandir todo</button>
+          <button class="btn ghost" id="collapse-all">Contraer todo</button>
+        </div>
+      </div>
+      <div id="schedule"></div>
+    </section>
+
+    <!-- RUTA -->
+    <section id="view-ruta" class="view" hidden>
+      <h1>¿Qué lenguajes aprender y en qué orden?</h1>
+      <p class="lead">Empiecen por <strong>HTML</strong>. Es el más fácil, da resultados visibles el primer día y todo lo demás se construye encima. El orden importa: cada paso usa lo anterior.</p>
+      <ol class="route" id="route"></ol>
+      <div class="callout">
+        <strong>¿Y si los proyectos de DevSet usan otro stack?</strong>
+        <p>Los fundamentos (HTML, CSS, JS, Git, SQL) sirven para cualquier stack web. Si un proyecto usa, por ejemplo, Vue, Angular, Laravel o Python, cambien las fases 7–10 por esa tecnología editando <code>data.js</code>.</p>
+      </div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section id="view-recursos" class="view" hidden>
+      <h1>Recursos (todos gratis)</h1>
+      <p class="muted">Base principal: <strong>MDN</strong> para consultar, <strong>es.javascript.info</strong> para JS y <strong>The Odin Project</strong> como curso guía. Los videos de midudev en español sirven de apoyo.</p>
+      <div class="filter-row" id="res-filter"></div>
+      <div class="res-grid" id="res-grid"></div>
+    </section>
+
+    <!-- BITÁCORA -->
+    <section id="view-bitacora" class="view" hidden>
+      <h1>Bitácora de meets</h1>
+      <p class="muted">Al final de cada meet, anoten qué vieron, quién estuvo y qué dudas quedaron. Al mes van a poder ver todo lo que avanzaron.</p>
+      <form class="card log-form" id="log-form" autocomplete="off">
+        <div class="form-grid">
+          <label>Fecha <input type="date" name="fecha" required></label>
+          <label>Horas <input type="number" name="horas" min="0.5" max="12" step="0.5" value="3" required></label>
+          <label class="span-2">Clase vista
+            <select name="clase" id="log-clase"></select>
+          </label>
+        </div>
+        <fieldset class="attend" id="log-attend"><legend>Asistieron</legend></fieldset>
+        <label>Notas, dudas, qué quedó pendiente
+          <textarea name="notas" rows="3" placeholder="Ej: no nos quedó claro reduce, repasar el próximo meet."></textarea>
+        </label>
+        <button class="btn primary" type="submit">Guardar meet</button>
+      </form>
+      <div id="log-list"></div>
+    </section>
+
+    <!-- MÉTODO -->
+    <section id="view-metodo" class="view" hidden>
+      <h1>Cómo estudiar en los meets</h1>
+      <div class="method">
+        <div class="card">
+          <h3>Estructura de un meet de 3 h</h3>
+          <ol class="timeline">
+            <li><b>0:00 – 0:15</b> Repaso: cada uno cuenta qué hizo de la tarea y qué dudas tiene.</li>
+            <li><b>0:15 – 1:15</b> Teoría: el «profe del día» explica el tema compartiendo pantalla (con el recurso abierto).</li>
+            <li><b>1:15 – 1:25</b> Pausa. En serio, levántense.</li>
+            <li><b>1:25 – 2:40</b> Práctica: programación en pareja/trío. Uno escribe, los otros guían. Roten cada 20 min.</li>
+            <li><b>2:40 – 3:00</b> Cierre: marcar la clase, anotar en la bitácora y repartir la tarea.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Rol rotativo: «profe del día»</h3>
+          <p>Cada clase la prepara uno de los tres (unos 30 min antes). Explicar algo es la forma más rápida de aprenderlo. La web sugiere a quién le toca según la clase.</p>
+          <h3>Reglas que funcionan</h3>
+          <ul>
+            <li><b>Escribir todo el código a mano.</b> Copiar y pegar no enseña.</li>
+            <li><b>20 minutos trabado → preguntar.</b> Ni rendirse antes ni perder 2 horas.</li>
+            <li><b>IA como profesor, no como resolvedor:</b> pídanle que explique, no que haga la tarea.</li>
+            <li><b>Todo va a GitHub.</b> Cada ejercicio, cada proyecto. Es su portfolio.</li>
+            <li><b>Si faltan a un meet</b>, el que faltó hace la clase solo antes del siguiente y la marca.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Si no pueden hacer los 3 meets</h3>
+          <p>El plan está pensado para 3 por semana, pero no tiene fechas fijas: la web siempre muestra la <b>próxima clase pendiente</b>. Si una semana hacen 2 meets, siguen donde quedaron. Con un ritmo real de 2–3 meets por semana, calculen entre 10 y 13 meses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="view-ajustes" class="view" hidden>
+      <h1>Ajustes</h1>
+      <form class="card" id="settings-form" autocomplete="off">
+        <h3>Integrantes</h3>
+        <div class="form-grid" id="settings-members"></div>
+        <label>Fecha de inicio <input type="date" name="inicio"></label>
+        <button class="btn primary" type="submit">Guardar</button>
+      </form>
+
+      <form class="card" id="sync-form" autocomplete="off">
+        <h3>Sincronización automática</h3>
+        <p class="muted">Con esto, lo que marca uno lo ven los otros dos al instante. Usa Firebase Realtime Database (plan gratis). Lo configura <b>uno solo</b> y les pasa el link de invitación a los demás.</p>
+        <details class="howto">
+          <summary>Cómo crear la base (5 minutos, una sola vez)</summary>
+          <ol>
+            <li>Entrar a <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com</a> con una cuenta de Google y tocar <b>Crear proyecto</b> (pueden desactivar Analytics).</li>
+            <li>En el menú: <b>Compilación → Realtime Database → Crear base de datos</b>. Elegir ubicación y <b>Comenzar en modo bloqueado</b>.</li>
+            <li>En la pestaña <b>Reglas</b>, pegar esto y tocar <b>Publicar</b>:
+              <pre><code id="rules-code">{
+  "rules": {
+    "grupos": {
+      "$clave": {
+        ".read": "$clave.length >= 20",
+        ".write": "$clave.length >= 20"
+      }
+    }
+  }
+}</code></pre>
+            </li>
+            <li>Copiar la URL que aparece arriba en la pestaña <b>Datos</b> (termina en <code>firebaseio.com</code> o <code>firebasedatabase.app</code>) y pegarla acá abajo.</li>
+          </ol>
+          <p class="muted">La clave del grupo funciona como contraseña: sin ella nadie puede leer ni escribir sus datos. No la suban al repo ni la publiquen.</p>
+        </details>
+        <label>URL de la base de datos
+          <input name="url" type="url" placeholder="https://mi-proyecto-default-rtdb.firebaseio.com" required>
+        </label>
+        <label>Clave del grupo
+          <span class="member-input"><input name="clave" minlength="20" required placeholder="Tocá «Generar» la primera vez">
+          <button class="btn ghost" type="button" id="gen-clave">Generar</button></span>
+        </label>
+        <div class="toolbar">
+          <button class="btn primary" type="submit">Conectar</button>
+          <button class="btn ghost" type="button" id="invite-btn" hidden>Copiar link de invitación</button>
+          <button class="btn ghost" type="button" id="disconnect-btn" hidden>Desconectar</button>
+        </div>
+        <p class="sync-status" id="live-status"></p>
+      </form>
+
+      <div class="card">
+        <h3>Respaldo manual</h3>
+        <p>Sin sincronización automática, el progreso se guarda solo en <b>este navegador</b>. Para pasarlo a mano:</p>
+        <ol>
+          <li>El que actualizó toca <b>Exportar</b> y se descarga <code>progreso.json</code>.</li>
+          <li>Reemplaza el archivo <code>progreso.json</code> del repo en GitHub y hace commit.</li>
+          <li>Cuando los otros abren la web, se fusiona solo. También pueden usar <b>Importar</b> a mano.</li>
+        </ol>
+        <p class="muted">La fusión usa el cambio más reciente de cada casilla, así que no se pisan entre ustedes.</p>
+        <div class="toolbar">
+          <button class="btn primary" id="export-btn">Exportar progreso.json</button>
+          <label class="btn ghost file-btn">Importar archivo<input type="file" id="import-file" accept="application/json,.json" hidden></label>
+          <button class="btn danger" id="reset-btn">Borrar todo</button>
+        </div>
+        <p class="sync-status" id="sync-status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    Hecho con HTML, CSS y JavaScript puros: lo que van a aprender en las semanas 2 a 16. Abran <code>app.js</code> y léanlo.
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
